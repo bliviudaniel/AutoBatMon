@@ -38,3 +38,9 @@ Open `Software/AutoBatMon` in VS Code with the PlatformIO extension, or run:
 ```bash
 pio run -d Software/AutoBatMon
 ```
+
+## License
+
+[MIT](LICENSE). Third-party parts keep their own licenses: the TFT_eSPI library
+([license](Software/AutoBatMon/lib/TFT_eSPI/license.txt)) and the fonts in
+`Software/AutoBatMon/src/gui/Fonts`.

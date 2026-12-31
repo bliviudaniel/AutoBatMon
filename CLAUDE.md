@@ -37,7 +37,7 @@ running only on its own battery, and check the clip polarity before plugging in 
   stay in the same folder and get a git tag.
 - `Enclosure/<version>/`: not created yet; same version number as the PCB it fits.
 - `Software/AutoBatMon/`: one firmware project for all the hardware versions. Do not copy it per
-  version: add a PlatformIO environment for each board.
+  version: add a PlatformIO environment for each board, with its own `HW_VERSION`.
 - Planned git tags: `sw-vX.Y`, `hw-vX.Y`, `case-vX.Y`. Keep the version table in `README.md` up to date.
 
 ## Commands

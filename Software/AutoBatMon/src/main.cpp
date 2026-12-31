@@ -121,7 +121,7 @@ void setup()
       usbTimeout += 10u;
    }
    LogText("\n");
-   LogMessage("main", "setup", "Starting AutoBatMon %s...\n\n", SW_VERSION);
+   LogMessage("main", "setup", "Starting AutoBatMon SW-%s, HW-%s...\n\n", SW_VERSION, HW_VERSION);
 #endif
 
    // Setup digital IO pins.
