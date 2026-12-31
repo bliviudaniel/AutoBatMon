@@ -236,6 +236,7 @@ static void blinkInitScreen()
  * @brief Take one ADC sample and compute the average battery voltage when enough samples are available (Req6.1).
  *
  * Shall be called every ::BAT_SAMPLE_PERIOD_MS. A new average is available after every ::BAT_SAMPLES calls.
+ * The lowest and the highest sample are only logged: they show whether single samples are wrong.
  *
  * @param[out] voltage Average battery voltage in volts. It is written only when the function returns true.
  * @return true if a new average has been stored in @p voltage, false if the measurement is still in progress.
@@ -244,22 +245,30 @@ static bool sampleBattery(float *voltage)
 {
    static uint32_t sum_mV = 0u;  // sum of the samples of the current average
    static uint32_t count = 0u;   // number of samples in the sum
+   static uint32_t min_mV = UINT32_MAX;  // lowest sample of the current average
+   static uint32_t max_mV = 0u;          // highest sample of the current average
    bool isAverageReady = false;
 
    // analogReadMilliVolts() applies the factory calibration of the ADC.
-   sum_mV += analogReadMilliVolts(AI_BAT);
+   uint32_t sample_mV = analogReadMilliVolts(AI_BAT);
+   sum_mV += sample_mV;
+   min_mV = min(min_mV, sample_mV);
+   max_mV = max(max_mV, sample_mV);
    count++;
    if (count >= BAT_SAMPLES)
    {
       // Average voltage at the ADC pin, then converted to the voltage at the battery.
       uint16_t adc_mV = (uint16_t)(sum_mV / BAT_SAMPLES);
       *voltage = (adc_mV / 1000.0f) * (1.0f + BAT_R1_OHM / BAT_R2_OHM) * BAT_CAL_GAIN + BAT_CAL_OFFSET_V;
-      LogMessage("main", "taskMain", "Average: ADC = %dmV, battery = %.1fV\n", adc_mV, *voltage);
+      LogMessage("main", "taskMain", "Average: ADC = %umV (min = %lumV, max = %lumV), battery = %.1fV\n",
+                 adc_mV, (unsigned long)min_mV, (unsigned long)max_mV, *voltage);
       isAverageReady = true;
 
       // Prepare the next average.
       sum_mV = 0u;
       count = 0u;
+      min_mV = UINT32_MAX;
+      max_mV = 0u;
    }
 
    return isAverageReady;

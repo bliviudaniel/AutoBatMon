@@ -16,6 +16,10 @@ AutoBatMon is a small voltmeter for **12 V car batteries**, based on the **Waves
 - **Large Digits:** The voltage is shown in green with a 47-pixel seven-segment font (e.g. `12.6V`).
 - **Visible Activity:** "Measuring voltage" blinks cyan / yellow until the first average is ready. A short flicker of the screen shows that a new average was computed.
 
+  <img src="Hardware/v0-prototype/lcd_screens_v0.jpg" alt="The four screens: start, blinking text, voltage, shutdown" width="600">
+
+  *The screens in order: start, blinking text, voltage (green), last voltage before sleep (dark grey). Without a battery the display shows 0.2V. The blue tint comes from the camera.*
+
 ### 🌙 Low Power
 - **Short Wake Time:** Awake for at most 10 seconds, then 1 hour of deep sleep.
 - **Everything Off:** During sleep the LCD and its backlight are off, and the on-board power converter is in power-save mode.
