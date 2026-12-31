@@ -91,6 +91,7 @@ There are no tests yet (`test/` holds only the PlatformIO README) and no lint co
   `gui/gui.h`, which pulls in TFT_eSPI, `colors.h` and the fonts: add new GUI headers there. Keep
   the `gui/` prefix in the include: PlatformIO's dependency finder ignores the `-I` flags, so with
   plain `gui.h` the build does not find TFT_eSPI. Fonts are Adafruit GFX headers, colors are RGB565.
+  The repository is public: keep only the fonts in use, each with its license file next to it.
 - The voltage uses `DSEG7Classic_Bold24pt7b` (47 px digits, Req6.2). "13.5V" is 148 px wide on
   the 160 px screen, so there is no room for a larger size or more characters.
 

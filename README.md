@@ -42,5 +42,6 @@ pio run -d Software/AutoBatMon
 ## License
 
 [MIT](LICENSE). Third-party parts keep their own licenses: the TFT_eSPI library
-([license](Software/AutoBatMon/lib/TFT_eSPI/license.txt)) and the fonts in
-`Software/AutoBatMon/src/gui/Fonts`.
+([license](Software/AutoBatMon/lib/TFT_eSPI/license.txt)) and the
+[DSEG](https://github.com/keshikan/DSEG) font by keshikan, converted to an Adafruit GFX header
+([SIL Open Font License 1.1](Software/AutoBatMon/src/gui/Fonts/DSEG-LICENSE.txt)).
