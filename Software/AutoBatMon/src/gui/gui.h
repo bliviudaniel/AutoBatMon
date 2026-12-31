@@ -12,6 +12,6 @@
 #include <TFT_eSPI.h>
 #include "colors.h"
 // Seven-segment font for the battery voltage, 47 pixels high
-#include "DSEG7Classic_Bold24pt7b.h"
+#include "Voltmeter7Seg_Bold24pt7b.h"
 
 #endif //_GUI_H_

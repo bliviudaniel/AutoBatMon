@@ -73,8 +73,9 @@ There are no tests yet (`test/` holds only the PlatformIO README) and no lint co
 - Diagrams in `Docs/software/`: `sw_statemachine.png`, `sw_arch_static.png` (modules and dependencies) and
   `sw_arch_dynamic.png` (call tree of each task). They are drawn by hand from the code, so they must be
   updated when the states, modules or calls change.
-- Hard limit: at most 10 s awake (Note7.5). The shutdown sequence takes ~1.2 s and `millis()` does
-  not include the bootloader, hence `SHUTDOWN_START_MS` = 8500. Keep the margin when changing it.
+- Hard limit: at most 10 s awake, counted from the start of `setup()`, without the bootloader (Note7.5).
+  The shutdown sequence takes ~1.2 s, hence `SHUTDOWN_START_MS` = 8500; 9.68 s measured on the board.
+  Keep the margin when changing it.
 - The entire screen is cleared before every new voltage value, even if the value is the same. The
   flicker is intentional (user decision): it shows that a new average was computed.
 - Code style (user rules): at most one `return` per function, at its end; explicit boolean
@@ -92,12 +93,15 @@ There are no tests yet (`test/` holds only the PlatformIO README) and no lint co
   With logging on and no USB host, start-up waits 1 s for the serial port.
 - `lib/TFT_eSPI` is a vendored copy (2.5.43). Configure it only through the build flags in
   `platformio.ini`: `USER_SETUP_LOADED=1` makes it ignore `User_Setup.h`.
+  Never set `TFT_MISO=-1`: on ESP32-S2 the library replaces it with the MOSI pin, and Arduino core 3.x then
+  stops the SPI bus and detaches the clock pin (blank LCD, normal log). Use a free pin (GPIO12).
 - `src/gui/` and `src/gui/Fonts/` are on the include path. `main.cpp` includes only
   `gui/gui.h`, which pulls in TFT_eSPI, `colors.h` and the fonts: add new GUI headers there. Keep
   the `gui/` prefix in the include: PlatformIO's dependency finder ignores the `-I` flags, so with
   plain `gui.h` the build does not find TFT_eSPI. Fonts are Adafruit GFX headers, colors are RGB565.
   The repository is public: keep only the fonts in use, each with its license file next to it.
-- The voltage uses `DSEG7Classic_Bold24pt7b` (47 px digits, Req6.2). "13.5V" is 148 px wide on
+- The voltage uses `Voltmeter7Seg_Bold24pt7b` (47 px digits, Req6.2): the DSEG7 Classic Bold font with a
+  redrawn V. It must not be named "DSEG" (reserved font name in the license). "13.5V" is 148 px wide on
   the 160 px screen, so there is no room for a larger size or more characters.
 
 ## Hardware

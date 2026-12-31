@@ -5,7 +5,7 @@
  * Sequence after every reset (power-up, RESET button or wake-up from deep sleep):
  *  -# setup() initializes the serial port, the IO pins and the LCD, then creates the main task.
  *  -# taskMain() runs the state machine described by ::State.
- *  -# The board enters deep sleep no later than 10 s after reset, and wakes up after ::DEEP_SLEEP_TIME_S.
+ *  -# The board enters deep sleep no later than 10 s after the start of setup(), and wakes up after ::DEEP_SLEEP_TIME_S.
  *
  * The ReqX.Y references point to Docs/requirements.md.
  */
@@ -59,8 +59,8 @@
 /**
  * @brief Time after reset when the measurement is stopped and the shutdown sequence starts, in ms (Req7).
  *
- * The shutdown sequence takes about 1.2 s and the board must be in deep sleep no later than 10 s after reset (Note7.5).
- * The rest is a margin for the bootloader, which runs before millis() starts counting.
+ * The shutdown sequence takes about 1.2 s and the board must be in deep sleep no later than 10 s after the start of
+ * setup() (Note7.5). The rest is a margin.
  */
 #define SHUTDOWN_START_MS                    8500u
 #define DEEP_SLEEP_TIME_S                    3600u         ///< Deep sleep duration, in seconds: 1 hour (Req7.4).
@@ -204,10 +204,13 @@ static void setupDisplay()
  */
 static void showInitScreen(uint16_t color)
 {
-   // Font 2 is 16 pixels high.
+   // Font 2 is 16 pixels high. Size 2 doubles it to 32 pixels.
    display.setTextFont(2);
+   display.setTextSize(2);
    display.setTextColor(color, COLOR_BLACK);
-   display.drawString("Measuring voltage", display.width() / 2, display.height() / 2);
+   // Two lines, because the text is too wide for one: each word is in the middle of its half of the screen.
+   display.drawString("Measuring", display.width() / 2, display.height() / 4);
+   display.drawString("voltage", display.width() / 2, (display.height() * 3) / 4);
 }
 
 /**
@@ -279,7 +282,8 @@ static void showBatVoltage(float voltage, uint16_t color)
 
    display.fillScreen(COLOR_BLACK);
    delay(FLICKER_TIME_MS);  // keep the screen black long enough to be noticed
-   display.setFreeFont(&DSEG7Classic_Bold24pt7b);
+   display.setFreeFont(&Voltmeter7Seg_Bold24pt7b);
+   display.setTextSize(1);  // showInitScreen() uses size 2
    display.setTextColor(color);
    display.drawString(text, display.width() / 2, display.height() / 2);
 }

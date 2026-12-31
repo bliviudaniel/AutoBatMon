@@ -3,7 +3,7 @@
 AutoBatMon is a small voltmeter for **12 V car batteries**, based on the **Waveshare ESP32-S2-LCD-0.96** board. Clip it to the battery: it powers up, shows the voltage on the LCD for a few seconds, then goes to deep sleep and measures again every hour.
 
 > [!NOTE]
-> **Project status:** prototype. The firmware builds, but the tests on the real board and the voltage calibration are not done yet.
+> **Project status:** prototype. The firmware and the display work on the real board, but the voltage calibration is not done yet.
 
 ## 🌟 Key Features
 
@@ -210,4 +210,4 @@ The connections are made with solder and short wires.
 This project is released under the [MIT License](LICENSE). Third-party parts keep their own licenses:
 
 - **TFT_eSPI** display library: [license](Software/AutoBatMon/lib/TFT_eSPI/license.txt).
-- **[DSEG](https://github.com/keshikan/DSEG)** font by keshikan, converted to an Adafruit GFX header: [SIL Open Font License 1.1](Software/AutoBatMon/src/gui/Fonts/DSEG-LICENSE.txt).
+- **[DSEG](https://github.com/keshikan/DSEG)** font by keshikan, converted to an Adafruit GFX header, with a redrawn letter V and renamed `Voltmeter7Seg`: [SIL Open Font License 1.1](Software/AutoBatMon/src/gui/Fonts/DSEG-LICENSE.txt).
