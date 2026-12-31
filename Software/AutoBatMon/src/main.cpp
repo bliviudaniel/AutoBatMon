@@ -13,6 +13,7 @@
 #include <Arduino.h>
 #include <driver/gpio.h>
 #include <esp_sleep.h>
+#include <esp_system.h>
 #include "Logger.h"
 #include "gui/gui.h"
 
@@ -90,6 +91,9 @@ enum class State
 TFT_eSPI display = TFT_eSPI();
 
 // Function prototypes. The functions are documented at their definitions.
+#if (LOG_ENABLED == 1)
+static const char *resetReasonText(esp_reset_reason_t reason);
+#endif
 static void setupIOPins();
 static void setupDisplay();
 static void showInitScreen(uint16_t color);
@@ -120,9 +124,11 @@ void setup()
       delay(10u);
       usbTimeout += 10u;
    }
-   LogText("\n");
-   LogMessage("main", "setup", "Starting AutoBatMon SW-%s, HW-%s...\n\n", SW_VERSION, HW_VERSION);
 #endif
+
+   LogText("\n");
+   LogMessage("main", "setup", "Starting AutoBatMon SW-%s, HW-%s...\n", SW_VERSION, HW_VERSION);
+   LogMessage("main", "setup", "Reset reason: %s (%d)\n", resetReasonText(esp_reset_reason()), (int)esp_reset_reason());
 
    // Setup digital IO pins.
    setupIOPins();
@@ -151,6 +157,37 @@ void loop()
    // Everything is done in taskMain(). nullptr = delete the task that makes this call.
    vTaskDelete(nullptr);
 }
+
+#if (LOG_ENABLED == 1)
+/**
+ * @brief Convert the reset reason to text. Used only for logging.
+ *
+ * @param[in] reason Reset reason, from esp_reset_reason().
+ * @return Text of the reset reason.
+ */
+static const char *resetReasonText(esp_reset_reason_t reason)
+{
+   const char *text = "other";
+
+   switch (reason)
+   {
+      // The RESET button switches the chip off and on, so it cannot be told apart from a power-up.
+      case ESP_RST_POWERON:   text = "power-up or RESET button";     break;
+      case ESP_RST_DEEPSLEEP: text = "wake-up from deep sleep";      break;
+      case ESP_RST_BROWNOUT:  text = "BROWNOUT, supply voltage low"; break;
+      case ESP_RST_PANIC:     text = "CRASH";                        break;
+      case ESP_RST_INT_WDT:   text = "INTERRUPT WATCHDOG";           break;
+      case ESP_RST_TASK_WDT:  text = "TASK WATCHDOG";                break;
+      case ESP_RST_WDT:       text = "OTHER WATCHDOG";               break;
+      case ESP_RST_SW:        text = "software restart";             break;
+      case ESP_RST_USB:       text = "USB (PC or upload tool)";      break;
+      case ESP_RST_UNKNOWN:   text = "unknown";                      break;
+      default:                                                       break;
+   }
+
+   return text;
+}
+#endif
 
 /**
  * @brief Initialize the IO pins and release the ones latched during deep sleep (Req5.2).
