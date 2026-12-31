@@ -181,7 +181,7 @@ The board is awake for only ~10 seconds per hour, and USB disappears during deep
 > [!CAUTION]
 > **A car battery can deliver hundreds of amps. A short circuit can cause burns or fire.**
 >
-> - **Never connect USB and the battery at the same time** until diode D3 is fitted and checked. Without it, the USB voltage feeds back into the regulator.
+> - **Never connect USB and the battery at the same time** until diode D3 is fitted and checked (on the v0 prototype it is fitted, but the test with both connected is not done yet). Without it, the USB voltage feeds back into the regulator.
 > - **D3 does not isolate the grounds:** the USB ground is connected to the black clip. Check the polarity of the clips before plugging in USB.
 > - **Keep fuse F1 on the positive wire,** close to the clip.
 > - **Measure only with the engine off** while the TVS diode D2 is not fitted.
@@ -194,8 +194,8 @@ The board is awake for only ~10 seconds per hour, and USB disappears during deep
 - **Waveshare board** (left) — microcontroller, LCD, USB-C connector, BOOT and RESET buttons.
 - **Screw terminal** (top right) — battery input.
 - **Voltage divider and power supply** (right) — R1, R2, D1, C1, C2 and the L7805CV regulator.
-
-> The photo shows an early stage: fuse F1 and diode D3 are not on the board.
+- **Diode D3** (center) — between the regulator output and the Waveshare board, with the band towards the board.
+- **Fuse F1** (above the board) — in series with the red battery wire.
 
 ### Bottom Side
 

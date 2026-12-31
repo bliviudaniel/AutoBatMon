@@ -14,16 +14,21 @@ shows the voltage. Currently, it is not permanently connected but in the future 
 ## SAFETY RULE
 
 **Never connect USB and the battery at the same time until D3 is fitted and checked.** D3 (1N5819)
-isolates the L7805CV output from VSYS; without it, USB feeds back into the L7805CV. D3 is in the
-schematic, but fitting it on the prototype is not confirmed yet: ask the user. Until then:
+isolates the L7805CV output from VSYS; without it, USB feeds back into the L7805CV. D3 was
+soldered on the prototype on 2026-12-31, with the band towards VSYS (seen in the photo), but check 3
+below is not done yet: ask the user. Until then:
 
 - flash the board only with the battery disconnected.
 
-Checks after fitting D3, with a USB phone charger instead of a laptop:
+Checks for D3, with a USB phone charger instead of a laptop:
 
 1. battery only: VSYS = 4.6-4.8 V;
 2. USB only: L7805CV OUT close to 0 V (~4.7 V means D3 is reversed or bypassed);
 3. both: VSYS below 5.2 V.
+
+Measured by the user (v0): USB only, L7805CV OUT = 3 mV (check 2 passed). Battery only, at 12.3 V:
+L7805CV IN = ~12 V, OUT = 5.04 V, ADC_BAT = 1.600-1.607 V (1.613 V expected). VSYS (check 1) was not
+measured directly.
 
 D3 does not isolate the grounds: the USB ground is connected to the black clip, and F1 does not
 protect that path. With both connected, use a USB isolator (ADuM3160 / ADuM4160), or a laptop
@@ -131,7 +136,7 @@ Netlist:
 |---|---|---|
 | F1 | 500 mA glass fuse + clips, on the positive wire, close to the clip | available |
 | D1 | SR150 (Schottky, 1 A / 50 V), band towards the L7805CV | available |
-| D3 | 1N5819 (Schottky, 1 A / 40 V), band towards the ESP32 board (VSYS) | available, fitting to be confirmed |
+| D3 | 1N5819 (Schottky, 1 A / 40 V), band towards the ESP32 board (VSYS) | fitted, check 3 to be done |
 | U1 | L7805CV (IN, GND, OUT seen from the front) | available |
 | C1 | 4.7 uF / 50 V electrolytic | available |
 | C2 | 0.1 uF ceramic | available |
